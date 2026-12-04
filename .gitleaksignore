@@ -1,0 +1,5 @@
+# Reviewed by hand (4-dec-2026). README examples with a made-up secret ("relay-secret-min-8-chars"): not keys.
+34f33f1bb8bb2c2bc8c17b3772f7e062772e098b:README.md:generic-api-key:219
+34f33f1bb8bb2c2bc8c17b3772f7e062772e098b:README.md:generic-api-key:244
+# A real token committed in May (relay-config.json, the internet relay server). Rotated on 4-dec-2026: dead now.
+ba01fc9b86d0d38f9323ea89e2ff336354342891:relay-config.json:generic-api-key:1

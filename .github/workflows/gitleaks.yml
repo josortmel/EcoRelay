@@ -1,0 +1,18 @@
+# Scans the whole history for secrets on every push and PR (same step as EcoDB and FarOS).
+# A finding fails the job: fix it at the source; a reviewed false positive goes in
+# .gitleaksignore with its exact fingerprint, never by turning the rule off.
+name: gitleaks
+on:
+    push:
+    pull_request:
+permissions:
+    contents: read
+jobs:
+    gitleaks:
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+            - name: gitleaks
+              run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.28.0 detect --source /repo --no-banner --redact
