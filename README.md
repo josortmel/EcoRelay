@@ -93,7 +93,7 @@ Claude Code connects via Unix socket; OpenCode via WebSocket (port 19736); GitHu
 
 ## Install
 
-Requires [Bun](https://bun.sh).
+Requires [Bun](https://bun.sh) 1.3.12 or newer.
 
 > **Windows**: install Bun natively, not inside WSL. `powershell -c "irm bun.sh/install.ps1 | iex"`
 
