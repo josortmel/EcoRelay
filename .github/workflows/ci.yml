@@ -12,7 +12,9 @@ permissions:
 
 jobs:
     check:
-        runs-on: ubuntu-latest
+        # Fixed runner image, never -latest: a new GitHub image must not turn CI red
+        # on its own (same rule as bun-version). Bump it on purpose, in its own PR.
+        runs-on: ubuntu-24.04
         steps:
             - uses: actions/checkout@v4
 
@@ -69,7 +71,7 @@ jobs:
     release:
         needs: check
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         permissions:
             contents: write
         steps:
